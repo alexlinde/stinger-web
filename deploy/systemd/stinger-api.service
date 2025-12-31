@@ -1,0 +1,29 @@
+[Unit]
+Description=Stinger Web API Server
+After=network.target
+
+[Service]
+Type=simple
+User=stinger
+Group=stinger
+WorkingDirectory=/opt/stinger-web/backend
+Environment="PATH=/opt/stinger-web/venv/bin"
+ExecStart=/opt/stinger-web/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=stinger-api
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/stinger-web/backend/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+

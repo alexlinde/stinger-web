@@ -1,0 +1,44 @@
+# Stinger Web - Caddy Configuration
+# Replace YOUR_DOMAIN with your actual domain or use :80 for HTTP-only
+
+{$DOMAIN:localhost} {
+    # Automatic HTTPS with Let's Encrypt (when using a real domain)
+    
+    # Compress responses
+    encode gzip
+    
+    # API and WebSocket proxy to FastAPI
+    handle /api/* {
+        reverse_proxy localhost:8000
+    }
+    
+    handle /ws/* {
+        reverse_proxy localhost:8000
+    }
+    
+    # Serve static frontend files
+    handle {
+        root * /opt/stinger-web/frontend/dist
+        try_files {path} /index.html
+        file_server
+    }
+    
+    # Serve kiosk.html for /kiosk route
+    handle /kiosk* {
+        root * /opt/stinger-web/frontend/dist
+        rewrite * /kiosk.html
+        file_server
+    }
+    
+    # Health check endpoint
+    handle /health {
+        respond "OK" 200
+    }
+    
+    # Logging
+    log {
+        output file /var/log/caddy/stinger.log
+        format json
+    }
+}
+

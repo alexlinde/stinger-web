@@ -1,0 +1,20 @@
+# FastAPI and server
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Face recognition
+onnxruntime
+insightface
+
+# Image processing
+Pillow
+
+# Google Cloud Storage
+google-cloud-storage
+
+# Utilities
+python-dotenv
+pydantic
+pydantic-settings
+

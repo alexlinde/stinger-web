@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Stinger - Face Recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/kiosk/kiosk.css">
+</head>
+<body>
+  <div id="kiosk-app">
+    <!-- Main Content Area -->
+    <div id="main-content">
+      <!-- Left Side: Video Feed -->
+      <div id="video-section">
+        <div id="video-container">
+          <video id="webcam" autoplay muted playsinline></video>
+          <canvas id="overlay"></canvas>
+          
+          <!-- Scan Effect -->
+          <div id="scan-effect"></div>
+          
+          <!-- Recognition Flash -->
+          <div id="recognition-flash"></div>
+        </div>
+        
+        <!-- Status Bar below video -->
+        <div id="status-bar">
+          <div id="connection-indicator"></div>
+          <span id="connection-text">Connecting...</span>
+          <span id="fps-counter">0 FPS</span>
+        </div>
+      </div>
+
+      <!-- Right Side: History Panel -->
+      <div id="history-panel">
+        <div id="panel-header">
+          <h2>Recent Visitors</h2>
+        </div>
+        <div id="face-history"></div>
+      </div>
+    </div>
+
+    <!-- Audio Container (hidden) -->
+    <div id="audio-container"></div>
+  </div>
+
+  <script type="module" src="/src/kiosk/kiosk.ts"></script>
+</body>
+</html>
